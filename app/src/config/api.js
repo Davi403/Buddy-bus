@@ -3,10 +3,28 @@ import { Platform } from 'react-native';
 
 const hostUri = Constants.expoConfig?.hostUri?.split(':')[0];
 
-export const API_URL =
-  Platform.OS === 'web'
-    ? 'http://localhost:3000'
-    : `http://${hostUri || '192.168.1.15'}:3000`;
+function resolverApiUrl() {
+  if (process.env.EXPO_PUBLIC_API_URL) {
+    return process.env.EXPO_PUBLIC_API_URL.replace(/\/$/, '');
+  }
+
+  if (Platform.OS === 'web') {
+    if (typeof window !== 'undefined') {
+      const { hostname, port } = window.location;
+      const emDevExpo =
+        (hostname === 'localhost' || hostname === '127.0.0.1') &&
+        (port === '8081' || port === '19006');
+      if (emDevExpo) {
+        return 'http://localhost:3000';
+      }
+    }
+    return '/api';
+  }
+
+  return `http://${hostUri || '192.168.1.15'}:3000`;
+}
+
+export const API_URL = resolverApiUrl();
 
 export async function buscarLinhas() {
   const resposta = await fetch(`${API_URL}/linhas`);

@@ -1,0 +1,12 @@
+{
+  "name": "radar-transporte",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix app install && npm --prefix backend install",
+    "build": "npm --prefix app run build",
+    "dev:backend": "npm --prefix backend start",
+    "dev:app": "npm --prefix app run web",
+    "lint": "npm --prefix app run lint"
+  }
+}
