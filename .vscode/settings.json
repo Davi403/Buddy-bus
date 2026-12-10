@@ -6,7 +6,7 @@
   },
   "folder-color.pathColors": [
     {
-      "folderPath": "app\\.claude\\",
+      "folderPath": ".claude\\",
       "color": "foldercolorizer.color_af5f00"
     }
   ]
